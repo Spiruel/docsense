@@ -78,13 +78,22 @@ uv pip install "docsense[nlp]"   # spaCy UD parsing + wordfreq Zipf scores
 uv pip install "docsense[llm]"   # Optional --llm semantic review (OPENAI_API_KEY)
 ```
 
+## Benchmarks
+
+Benchmarked on **2026-12-09** with `docsense 0.1.1` (`--docs-only`) across repos frequently praised or criticised on Reddit (`r/Python`, `r/LocalLLaMA`, `r/ClaudeAI`). See [docs/BENCHMARKS.md](docs/BENCHMARKS.md) for methodology and full metrics.
+
+| Repository | Community reputation | Score (/100) | Read (/30) | Eff (/20) | Unusual n-grams | Flesch |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| **TorchGeo** (`microsoft/torchgeo`) | Praised | **96.7** | 26.8 | 19.9 | 22.9% | 47.6 |
+| **FastAPI** (`fastapi/fastapi`) | Praised | **93.7*** | 24.4 | 19.3 | 15.3% | 59.5 |
+| **Rich** (`Textualize/rich`) | Praised | **93.7** | 23.7 | 20.0 | 24.0% | 55.6 |
+| **LangChain** (`langchain-ai/langchain`) | Criticised | **91.5** | 27.6 | 13.9 | 37.2% | 40.4 |
+| **Boto3** (`boto/boto3`) | Criticised | **89.6** | 25.9 | 19.7 | 21.5% | 32.4 |
+| **Pydantic AI Coder** (`pydantic.dev`) | Reference page | **82.6** | 18.6 | 20.0 | 18.9% | 60.0 |
+| **Anthropic Python SDK** (`anthropics/anthropic-sdk-python`) | Criticised | **79.9** | 19.9 | 20.0 | 46.6% | 8.4 |
+
+*\*FastAPI is scored with intact repo links. Downloading pages into a single folder would break relative links between pages.*
+
 ## Configuration
 
 Run `docsense init` to create `.docsense.yml`, or add a `[tool.docsense]` section to `pyproject.toml`.
-
-## Publish to PyPI
-
-```bash
-uv build
-uv publish
-```

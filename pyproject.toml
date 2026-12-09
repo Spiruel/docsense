@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "docsense"
-version = "0.1.0"
+version = "0.1.1"
 description = "Documentation quality gate and cognitive-load linter for AI-assisted software development."
 readme = "README.md"
 license = "MIT"
