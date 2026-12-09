@@ -1,6 +1,8 @@
 # DocSense
 
-DocSense checks whether your docs and docstrings are easy for another developer to read, trust, and act on.
+[![PyPI](https://img.shields.io/pypi/v/docsense)](https://pypi.org/project/docsense/)
+
+DocSense checks whether your docs and docstrings are easy for another developer to read, trust, and act on. Install from [PyPI](https://pypi.org/project/docsense/) with `uvx docsense` or `uv tool install docsense`.
 
 It measures human comprehension load using six psycholinguistic signals from [*Why is AI-generated language so hard to understand?*](https://arxiv.org/abs/2610.29162). It also checks that docstrings, links, and code examples stay aligned with your code.
 
