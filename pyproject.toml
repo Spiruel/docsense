@@ -1,0 +1,97 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "docsense"
+version = "0.1.0"
+description = "Documentation quality gate and cognitive-load linter for AI-assisted software development."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Sam Bancroft" },
+]
+keywords = [
+    "documentation",
+    "linter",
+    "readability",
+    "psycholinguistics",
+    "ai-coding",
+    "quality-gate",
+    "developer-tools",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Documentation",
+    "Topic :: Software Development :: Quality Assurance",
+    "Typing :: Typed",
+]
+dependencies = [
+    "click>=8.1.7",
+    "pyyaml>=6.0.1",
+    "rich>=13.7.0",
+]
+
+[project.optional-dependencies]
+nlp = [
+    "spacy>=3.7.0",
+    "wordfreq>=3.1.0",
+]
+llm = [
+    "httpx>=0.27.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+    "build>=1.2.0",
+    "twine>=5.1.0",
+]
+
+[project.scripts]
+docsense = "docsense.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Spiruel/docsense"
+Repository = "https://github.com/Spiruel/docsense"
+Issues = "https://github.com/Spiruel/docsense/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/docsense"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"SKILL.md" = "docsense/data/SKILL.md"
+"rules/default.yml" = "docsense/data/default.yml"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/docsense",
+    "rules",
+    "tests",
+    "SKILL.md",
+    "README.md",
+    "LICENSE",
+    ".pre-commit-hooks.yaml",
+    "pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]

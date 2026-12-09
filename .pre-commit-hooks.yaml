@@ -1,0 +1,15 @@
+- id: docsense-check
+  name: DocSense documentation quality gate
+  description: Check Markdown docs and Python docstrings for cognitive load, broken links, and contract drift.
+  entry: docsense check --strict-links
+  language: python
+  types_or: [markdown, python]
+  require_serial: true
+
+- id: docsense-scan
+  name: DocSense documentation scan (informational)
+  description: Report DocSense quality metrics on staged Markdown and Python files without failing on warnings.
+  entry: docsense scan --top 5
+  language: python
+  types_or: [markdown, python]
+  require_serial: true

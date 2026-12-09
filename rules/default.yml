@@ -1,0 +1,49 @@
+# Default DocSense configuration
+# Override in your repo via `.docsense.yml` or `[tool.docsense]` in `pyproject.toml`.
+
+weights:
+  readability: 30
+  efficiency: 20
+  usefulness: 30
+  maintainability: 20
+
+thresholds:
+  # Minimum passing score for `docsense check`
+  fail_under: 70
+  # Readability thresholds (grounded in arXiv:2610.29162)
+  max_sentence_words: 32
+  ideal_avg_sentence_words: 18
+  max_paragraph_words: 110
+  max_noun_stack: 3
+  max_clause_depth: 3
+  max_parentheticals_per_sentence: 1
+  # Code docstring contract thresholds
+  min_complexity_for_docstring: 4
+  min_params_for_doc: 3
+
+ignore:
+  - ".git"
+  - ".venv"
+  - "venv"
+  - "env"
+  - ".pytest_cache"
+  - ".mypy_cache"
+  - ".ruff_cache"
+  - "__pycache__"
+  - "node_modules"
+  - "dist"
+  - "build"
+  - ".tox"
+  - ".nox"
+  - "site-packages"
+  - "worktrees"
+  - "results"
+  - ".terraform"
+  - "*.egg-info"
+
+include_extensions:
+  - ".md"
+  - ".py"
+
+# Domain terms that should never be flagged as unusual vocabulary
+allow_vocabulary: []
